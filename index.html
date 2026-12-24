@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a1428" />
+    <title>Mis proyectos</title>
+    <meta name="description" content="Página principal con mis proyectos: qué hace cada uno y el enlace para abrirlo." />
+    <style>
+      :root {
+        --bg: #0a1428;
+        --bg-2: #0d1b33;
+        --surface: #10223c;
+        --surface-2: #162c4b;
+        --border: #23406a;
+        --border-soft: #1a3357;
+        --gold: #c8aa6e;
+        --gold-bright: #e6d1a0;
+        --teal: #0ac8b9;
+        --text: #e8eef8;
+        --muted: #9db2d0;
+        --faint: #6f87a8;
+        --radius: 18px;
+        --font: 'Manrope', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: var(--font);
+        color: var(--text);
+        background:
+          radial-gradient(900px 500px at 85% -10%, rgba(10, 200, 185, 0.12), transparent 60%),
+          radial-gradient(800px 500px at 0% 0%, rgba(200, 170, 110, 0.1), transparent 55%),
+          linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+        background-attachment: fixed;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .page {
+        width: min(1120px, 100%);
+        margin: 0 auto;
+        padding: 32px 20px 56px;
+      }
+
+      /* ---------- Cabecera ---------- */
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 48px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+      }
+
+      .brand svg {
+        display: block;
+        flex: none;
+      }
+
+      .brand-copy {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.15;
+      }
+
+      .brand-copy strong {
+        font-size: 1.05rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        font-weight: 800;
+      }
+
+      .brand-copy small {
+        color: var(--gold);
+        font-size: 0.72rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        font-weight: 700;
+      }
+
+      .topbar-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--border-soft);
+        background: rgba(16, 34, 60, 0.7);
+        color: var(--muted);
+        font-size: 0.8rem;
+        white-space: nowrap;
+      }
+
+      .topbar-chip .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--teal);
+        box-shadow: 0 0 10px rgba(10, 200, 185, 0.8);
+      }
+
+      /* ---------- Portada ---------- */
+      .hero {
+        max-width: 720px;
+        margin-bottom: 40px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 14px;
+        color: var(--gold);
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: '';
+        width: 26px;
+        height: 1px;
+        background: var(--gold);
+        opacity: 0.7;
+      }
+
+      h1 {
+        margin: 0 0 14px;
+        font-size: clamp(2rem, 5vw, 3.1rem);
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        font-weight: 800;
+      }
+
+      h1 span {
+        color: var(--gold-bright);
+      }
+
+      .hero p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 1.02rem;
+        max-width: 56ch;
+      }
+
+      /* ---------- Rejilla de proyectos ---------- */
+      .projects {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-height: 230px;
+        padding: 24px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border-soft);
+        background: linear-gradient(180deg, var(--surface) 0%, rgba(16, 34, 60, 0.72) 100%);
+        box-shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.8);
+        overflow: hidden;
+        transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      }
+
+      .card::after {
+        content: '';
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        background: linear-gradient(135deg, rgba(200, 170, 110, 0.35), transparent 40%, rgba(10, 200, 185, 0.22));
+        opacity: 0;
+        transition: opacity 0.18s ease;
+        pointer-events: none;
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        padding: 1px;
+      }
+
+      .card.is-ready:hover,
+      .card.is-ready:focus-within {
+        cursor: pointer;
+        transform: translateY(-3px);
+        border-color: transparent;
+        box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(200, 170, 110, 0.18);
+      }
+
+      .card.is-ready:hover::after,
+      .card.is-ready:focus-within::after {
+        opacity: 1;
+      }
+
+      .card.is-pending {
+        border-style: dashed;
+        border-color: var(--border);
+        background: rgba(16, 34, 60, 0.38);
+        box-shadow: none;
+      }
+
+      .card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .card-index {
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        color: var(--faint);
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+      }
+
+      .tag.is-lol {
+        background: rgba(200, 170, 110, 0.14);
+        border: 1px solid rgba(200, 170, 110, 0.4);
+        color: var(--gold-bright);
+      }
+
+      .tag.is-pending {
+        background: rgba(157, 178, 208, 0.08);
+        border: 1px solid var(--border);
+        color: var(--muted);
+      }
+
+      .card h2 {
+        margin: 0 0 8px;
+        font-size: 1.5rem;
+        line-height: 1.15;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+      }
+
+      .card p {
+        margin: 0 0 20px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .card-foot {
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .card-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 18px;
+        border-radius: 12px;
+        background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+        color: #14213a;
+        font-weight: 800;
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition: filter 0.15s ease, transform 0.15s ease;
+      }
+
+      /* Hace que toda la tarjeta lista sea clicable, no solo el botón. */
+      .card.is-ready {
+        cursor: pointer;
+      }
+
+      .card.is-ready .card-link::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+      }
+
+      .card-link:hover {
+        filter: brightness(1.06);
+      }
+
+      .card-link:active {
+        transform: translateY(1px);
+      }
+
+      .card-link svg {
+        flex: none;
+      }
+
+      .card-note {
+        color: var(--faint);
+        font-size: 0.8rem;
+      }
+
+      .card.is-pending .card-link {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        cursor: default;
+        pointer-events: none;
+      }
+
+      /* ---------- Pie ---------- */
+      .foot {
+        margin-top: 44px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border-soft);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+        color: var(--faint);
+        font-size: 0.82rem;
+      }
+
+      /* ---------- Móvil ---------- */
+      @media (max-width: 760px) {
+        .page {
+          padding: 22px 16px 40px;
+        }
+
+        .topbar {
+          margin-bottom: 34px;
+        }
+
+        .topbar-chip {
+          display: none;
+        }
+
+        .projects {
+          grid-template-columns: 1fr;
+        }
+
+        .card {
+          min-height: 0;
+          padding: 20px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <a class="brand" href="#proyectos" aria-label="Mis proyectos">
+          <svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#0a1428" stroke="#c8aa6e" stroke-width="2" />
+            <path d="M32 11 51 32 32 53 13 32Z" fill="none" stroke="#c8aa6e" stroke-width="3" />
+            <circle cx="32" cy="32" r="8.5" fill="none" stroke="#c8aa6e" stroke-width="3" />
+            <circle cx="32" cy="32" r="3.5" fill="#0ac8b9" />
+          </svg>
+          <span class="brand-copy">
+            <strong>Mis proyectos</strong>
+            <small>Todo en un solo lugar</small>
+          </span>
+        </a>
+        <span class="topbar-chip"><span class="dot" aria-hidden="true"></span> 4 proyectos</span>
+      </header>
+
+      <main id="proyectos">
+        <section class="hero">
+          <p class="eyebrow">Portafolio</p>
+          <h1>Cuatro proyectos, <span>un solo lugar.</span></h1>
+          <p>Elige un proyecto para abrirlo. Cada tarjeta dice de qué trata y para qué sirve.</p>
+        </section>
+
+        <ul class="projects">
+          <!-- Proyecto 1: Visión -->
+          <li class="card is-ready">
+            <div class="card-head">
+              <span class="card-index">01</span>
+              <span class="tag is-lol">League of Legends</span>
+            </div>
+            <h2>Visión</h2>
+            <p>
+              Estadísticas y scouting para League of Legends. Busca cualquier Riot ID en 15 servidores y mira
+              historial, KDA, winrate en ranked, mejores campeones, un plan de maestría y la partida en vivo.
+            </p>
+            <div class="card-foot">
+              <!-- ../index.html abre Visión tanto en el servidor como si abres este HTML desde tu carpeta. -->
+              <a class="card-link" href="../index.html">
+                Abrir Visión
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M8 7h9v9" />
+                </svg>
+              </a>
+              <span class="card-note">Estadísticas de LoL</span>
+            </div>
+          </li>
+
+          <!-- Proyecto 2 (datos pendientes) -->
+          <li class="card is-pending">
+            <div class="card-head">
+              <span class="card-index">02</span>
+              <span class="tag is-pending">Próximamente</span>
+            </div>
+            <h2>Proyecto 2</h2>
+            <p>Falta el nombre, la descripción y el enlace de este proyecto.</p>
+            <div class="card-foot">
+              <span class="card-link">Enlace pendiente</span>
+            </div>
+          </li>
+
+          <!-- Proyecto 3 (datos pendientes) -->
+          <li class="card is-pending">
+            <div class="card-head">
+              <span class="card-index">03</span>
+              <span class="tag is-pending">Próximamente</span>
+            </div>
+            <h2>Proyecto 3</h2>
+            <p>Falta el nombre, la descripción y el enlace de este proyecto.</p>
+            <div class="card-foot">
+              <span class="card-link">Enlace pendiente</span>
+            </div>
+          </li>
+
+          <!-- Proyecto 4 (datos pendientes) -->
+          <li class="card is-pending">
+            <div class="card-head">
+              <span class="card-index">04</span>
+              <span class="tag is-pending">Próximamente</span>
+            </div>
+            <h2>Proyecto 4</h2>
+            <p>Falta el nombre, la descripción y el enlace de este proyecto.</p>
+            <div class="card-foot">
+              <span class="card-link">Enlace pendiente</span>
+            </div>
+          </li>
+        </ul>
+
+        <footer class="foot">
+          <span>Página de proyectos personales.</span>
+          <span>4 proyectos · 2026</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
