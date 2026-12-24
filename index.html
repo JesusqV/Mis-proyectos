@@ -3,24 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0a1428" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f6f3ec" />
     <title>Mis proyectos</title>
     <meta name="description" content="Página principal con mis proyectos: qué hace cada uno y el enlace para abrirlo." />
     <style>
       :root {
-        --bg: #0a1428;
-        --bg-2: #0d1b33;
-        --surface: #10223c;
-        --surface-2: #162c4b;
-        --border: #23406a;
-        --border-soft: #1a3357;
-        --gold: #c8aa6e;
-        --gold-bright: #e6d1a0;
-        --teal: #0ac8b9;
-        --text: #e8eef8;
-        --muted: #9db2d0;
-        --faint: #6f87a8;
+        --bg: #f6f3ec;
+        --bg-2: #ebe5d9;
+        --surface: #fffdf8;
+        --surface-2: #f7f2e8;
+        --border: #d9d0bf;
+        --border-soft: #e7e0d2;
+        --gold: #b1853a;
+        --gold-bright: #e3c17e;
+        --teal: #0f938a;
+        --text: #1f2733;
+        --muted: #56606e;
+        --faint: #7e8591;
         --radius: 18px;
         --font: 'Manrope', 'Segoe UI', system-ui, -apple-system, sans-serif;
       }
@@ -41,8 +41,8 @@
         font-family: var(--font);
         color: var(--text);
         background:
-          radial-gradient(900px 500px at 85% -10%, rgba(10, 200, 185, 0.12), transparent 60%),
-          radial-gradient(800px 500px at 0% 0%, rgba(200, 170, 110, 0.1), transparent 55%),
+          radial-gradient(900px 500px at 85% -10%, rgba(15, 147, 138, 0.1), transparent 60%),
+          radial-gradient(800px 500px at 0% 0%, rgba(177, 133, 58, 0.13), transparent 55%),
           linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
         background-attachment: fixed;
         line-height: 1.55;
@@ -108,7 +108,7 @@
         padding: 8px 14px;
         border-radius: 999px;
         border: 1px solid var(--border-soft);
-        background: rgba(16, 34, 60, 0.7);
+        background: rgba(255, 253, 248, 0.8);
         color: var(--muted);
         font-size: 0.8rem;
         white-space: nowrap;
@@ -119,7 +119,7 @@
         height: 8px;
         border-radius: 50%;
         background: var(--teal);
-        box-shadow: 0 0 10px rgba(10, 200, 185, 0.8);
+        box-shadow: 0 0 0 3px rgba(15, 147, 138, 0.16);
       }
 
       /* ---------- Portada ---------- */
@@ -157,7 +157,7 @@
       }
 
       h1 span {
-        color: var(--gold-bright);
+        color: #a2732b;
       }
 
       .hero p {
@@ -182,11 +182,11 @@
         display: flex;
         flex-direction: column;
         min-height: 230px;
-        padding: 24px;
+        padding: 0;
         border-radius: var(--radius);
         border: 1px solid var(--border-soft);
-        background: linear-gradient(180deg, var(--surface) 0%, rgba(16, 34, 60, 0.72) 100%);
-        box-shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.8);
+        background: linear-gradient(180deg, var(--surface) 0%, rgba(255, 253, 248, 0.78) 100%);
+        box-shadow: 0 22px 45px -32px rgba(45, 38, 24, 0.35);
         overflow: hidden;
         transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
       }
@@ -196,7 +196,7 @@
         position: absolute;
         inset: -1px;
         border-radius: inherit;
-        background: linear-gradient(135deg, rgba(200, 170, 110, 0.35), transparent 40%, rgba(10, 200, 185, 0.22));
+        background: linear-gradient(135deg, rgba(177, 133, 58, 0.55), transparent 42%, rgba(15, 147, 138, 0.32));
         opacity: 0;
         transition: opacity 0.18s ease;
         pointer-events: none;
@@ -211,7 +211,7 @@
         cursor: pointer;
         transform: translateY(-3px);
         border-color: transparent;
-        box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(200, 170, 110, 0.18);
+        box-shadow: 0 28px 50px -28px rgba(45, 38, 24, 0.42), 0 0 0 1px rgba(177, 133, 58, 0.22);
       }
 
       .card.is-ready:hover::after,
@@ -222,8 +222,41 @@
       .card.is-pending {
         border-style: dashed;
         border-color: var(--border);
-        background: rgba(16, 34, 60, 0.38);
+        background: rgba(255, 253, 248, 0.5);
         box-shadow: none;
+      }
+
+      .card-media {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        width: 100%;
+        background: var(--surface-2);
+        border-bottom: 1px solid var(--border-soft);
+        overflow: hidden;
+      }
+
+      .card-media img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .card-media.is-empty {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        color: var(--faint);
+        font-size: 0.85rem;
+        background: rgba(231, 224, 210, 0.45);
+      }
+
+      .card-body {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding: 20px 24px 24px;
       }
 
       .card-head {
@@ -231,7 +264,7 @@
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        margin-bottom: 18px;
+        margin-bottom: 14px;
       }
 
       .card-index {
@@ -254,13 +287,13 @@
       }
 
       .tag.is-lol {
-        background: rgba(200, 170, 110, 0.14);
-        border: 1px solid rgba(200, 170, 110, 0.4);
-        color: var(--gold-bright);
+        background: rgba(177, 133, 58, 0.12);
+        border: 1px solid rgba(177, 133, 58, 0.4);
+        color: #8a6426;
       }
 
       .tag.is-pending {
-        background: rgba(157, 178, 208, 0.08);
+        background: rgba(86, 96, 110, 0.07);
         border: 1px solid var(--border);
         color: var(--muted);
       }
@@ -293,8 +326,8 @@
         gap: 8px;
         padding: 11px 18px;
         border-radius: 12px;
-        background: linear-gradient(180deg, var(--gold-bright), var(--gold));
-        color: #14213a;
+        background: linear-gradient(180deg, var(--gold-bright), #c49a4f);
+        color: #1a2330;
         font-weight: 800;
         font-size: 0.9rem;
         text-decoration: none;
@@ -371,7 +404,10 @@
 
         .card {
           min-height: 0;
-          padding: 20px;
+        }
+
+        .card-body {
+          padding: 18px 20px 20px;
         }
       }
 
@@ -390,10 +426,10 @@
       <header class="topbar">
         <a class="brand" href="#proyectos" aria-label="Mis proyectos">
           <svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
-            <rect width="64" height="64" rx="14" fill="#0a1428" stroke="#c8aa6e" stroke-width="2" />
-            <path d="M32 11 51 32 32 53 13 32Z" fill="none" stroke="#c8aa6e" stroke-width="3" />
-            <circle cx="32" cy="32" r="8.5" fill="none" stroke="#c8aa6e" stroke-width="3" />
-            <circle cx="32" cy="32" r="3.5" fill="#0ac8b9" />
+            <rect width="64" height="64" rx="14" fill="#fffdf8" stroke="#b1853a" stroke-width="2" />
+            <path d="M32 11 51 32 32 53 13 32Z" fill="none" stroke="#b1853a" stroke-width="3" />
+            <circle cx="32" cy="32" r="8.5" fill="none" stroke="#b1853a" stroke-width="3" />
+            <circle cx="32" cy="32" r="3.5" fill="#0f938a" />
           </svg>
           <span class="brand-copy">
             <strong>Mis proyectos</strong>
@@ -406,71 +442,120 @@
       <main id="proyectos">
         <section class="hero">
           <p class="eyebrow">Portafolio</p>
-          <h1>Cuatro proyectos, <span>un solo lugar.</span></h1>
+          <h1>Alvaro Quezada Valverde, <span>todo en un solo lugar.</span></h1>
           <p>Elige un proyecto para abrirlo. Cada tarjeta dice de qué trata y para qué sirve.</p>
         </section>
 
         <ul class="projects">
           <!-- Proyecto 1: Visión -->
           <li class="card is-ready">
-            <div class="card-head">
-              <span class="card-index">01</span>
-              <span class="tag is-lol">League of Legends</span>
+            <div class="card-media">
+              <img src="vision-cover.png" alt="Captura de Visión: perfil de un invocador con sus estadísticas" loading="lazy" />
             </div>
-            <h2>Visión</h2>
-            <p>
-              Estadísticas y scouting para League of Legends. Busca cualquier Riot ID en 15 servidores y mira
-              historial, KDA, winrate en ranked, mejores campeones, un plan de maestría y la partida en vivo.
-            </p>
-            <div class="card-foot">
-              <!-- ../index.html abre Visión tanto en el servidor como si abres este HTML desde tu carpeta. -->
-              <a class="card-link" href="../index.html">
-                Abrir Visión
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M7 17 17 7" />
-                  <path d="M8 7h9v9" />
-                </svg>
-              </a>
-              <span class="card-note">Estadísticas de LoL</span>
-            </div>
-          </li>
-
-          <!-- Proyecto 2 (datos pendientes) -->
-          <li class="card is-pending">
-            <div class="card-head">
-              <span class="card-index">02</span>
-              <span class="tag is-pending">Próximamente</span>
-            </div>
-            <h2>Proyecto 2</h2>
-            <p>Falta el nombre, la descripción y el enlace de este proyecto.</p>
-            <div class="card-foot">
-              <span class="card-link">Enlace pendiente</span>
+            <div class="card-body">
+              <div class="card-head">
+                <span class="card-index">01</span>
+                <span class="tag is-lol">League of Legends</span>
+              </div>
+              <h2>Visión</h2>
+              <p>
+                Estadísticas y scouting para League of Legends. Busca cualquier Riot ID en 15 servidores y mira
+                historial, KDA, winrate en ranked, mejores campeones, un plan de maestría y la partida en vivo.
+              </p>
+              <div class="card-foot">
+                <!-- ../index.html abre Visión tanto en el servidor como si abres este HTML desde tu carpeta. -->
+                <a class="card-link" href="../index.html">
+                  Abrir Visión
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M8 7h9v9" />
+                  </svg>
+                </a>
+                <span class="card-note">Estadísticas de LoL</span>
+              </div>
             </div>
           </li>
 
-          <!-- Proyecto 3 (datos pendientes) -->
-          <li class="card is-pending">
-            <div class="card-head">
-              <span class="card-index">03</span>
-              <span class="tag is-pending">Próximamente</span>
+          <!-- Proyecto 2: Tu Work -->
+          <li class="card is-ready">
+            <div class="card-media">
+              <img src="tuwork-cover.png" alt="Captura de Tu Work: pantalla de inicio" loading="lazy" />
             </div>
-            <h2>Proyecto 3</h2>
-            <p>Falta el nombre, la descripción y el enlace de este proyecto.</p>
-            <div class="card-foot">
-              <span class="card-link">Enlace pendiente</span>
+            <div class="card-body">
+              <div class="card-head">
+                <span class="card-index">02</span>
+                <span class="tag is-lol">Equipos y turnos</span>
+              </div>
+              <h2>Tu Work 👋</h2>
+              <p>
+                Horarios, turnos y días libres de tu equipo, en un solo lugar. Gratis y desde tu celular.
+              </p>
+              <div class="card-foot">
+                <a class="card-link" href="https://luminous-medovik-f8d7da.netlify.app/" target="_blank" rel="noopener noreferrer">
+                  Abrir Tu Work
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M8 7h9v9" />
+                  </svg>
+                </a>
+                <span class="card-note">Gratis · desde el celular</span>
+              </div>
             </div>
           </li>
 
-          <!-- Proyecto 4 (datos pendientes) -->
-          <li class="card is-pending">
-            <div class="card-head">
-              <span class="card-index">04</span>
-              <span class="tag is-pending">Próximamente</span>
+          <!-- Proyecto 3: Mis Finanzas -->
+          <li class="card is-ready">
+            <div class="card-media">
+              <img src="finanzas-cover.png" alt="Captura de Mis Finanzas: resumen del dinero del mes" loading="lazy" />
             </div>
-            <h2>Proyecto 4</h2>
-            <p>Falta el nombre, la descripción y el enlace de este proyecto.</p>
-            <div class="card-foot">
-              <span class="card-link">Enlace pendiente</span>
+            <div class="card-body">
+              <div class="card-head">
+                <span class="card-index">03</span>
+                <span class="tag is-lol">Finanzas personales</span>
+              </div>
+              <h2>Mis Finanzas</h2>
+              <p>
+                Te ayuda a administrar tu dinero a tu propio estilo. Puedes ver cómo van tus finanzas hoy y
+                agregar metas de largo plazo.
+              </p>
+              <div class="card-foot">
+                <a class="card-link" href="https://dulcet-otter-7a8e98.netlify.app/" target="_blank" rel="noopener noreferrer">
+                  Abrir Mis Finanzas
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M8 7h9v9" />
+                  </svg>
+                </a>
+                <span class="card-note">Dinero y metas</span>
+              </div>
+            </div>
+          </li>
+
+          <!-- Proyecto 4: Pulso -->
+          <li class="card is-ready">
+            <div class="card-media">
+              <img src="pulso-cover.png" alt="Captura de Pulso: vista del día con los anillos y las metas" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-head">
+                <span class="card-index">04</span>
+                <span class="tag is-lol">Bienestar y hábitos</span>
+              </div>
+              <h2>Pulso</h2>
+              <p>
+                Tu día, tus metas y tus anillos en una sola vista. Pocas cosas a la vista, avisos a tiempo y un
+                coach que te da el siguiente paso.
+              </p>
+              <div class="card-foot">
+                <a class="card-link" href="https://elaborate-fairy-d48e06.netlify.app/" target="_blank" rel="noopener noreferrer">
+                  Abrir Pulso
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M8 7h9v9" />
+                  </svg>
+                </a>
+                <span class="card-note">Día, metas y anillos</span>
+              </div>
             </div>
           </li>
         </ul>
